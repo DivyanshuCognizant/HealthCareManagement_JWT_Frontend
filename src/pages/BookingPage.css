@@ -1,0 +1,286 @@
+/* Container and Layout */
+.booking-page-wrapper {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+ 
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+ 
+.back-link:hover {
+    color: #0f172a;
+}
+ 
+/* Main Card */
+.booking-main-card {
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #f1f5f9;
+}
+ 
+/* Header Section - Focus on Full Name Visibility */
+.booking-doc-header {
+    background: #0f172a; /* Professional dark theme */
+    padding: 40px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+ 
+.header-avatar {
+    background: rgba(255, 255, 255, 0.1);
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+ 
+.header-details h1 {
+    font-size: 1.85rem;
+    margin: 0;
+    font-weight: 800;
+    line-height: 1.2;
+    /* Ensures the doctor's full name wraps if extremely long */
+    white-space: normal;
+    word-wrap: break-word;
+}
+ 
+.spec-tag {
+    display: inline-block;
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.15);
+    padding: 4px 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+ 
+/* Slot Selection Body */
+.booking-body {
+    padding: 40px;
+}
+ 
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    color: #334155;
+}
+ 
+.section-title h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+ 
+/* Grid for Time Slots */
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+ 
+.slot-item {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+ 
+.slot-item:hover {
+    border-color: #3b82f6;
+    background: #f0f7ff;
+    transform: translateY(-2px);
+}
+ 
+.slot-item.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+}
+ 
+.s-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+ 
+.s-time {
+    font-size: 1.1rem;
+    font-weight: 800;
+    /* Ensures the full range (Start — End) is legible */
+}
+ 
+.check-icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: white;
+}
+ 
+/* Confirmation Footer */
+.booking-footer-actions {
+    padding: 0 40px 40px;
+}
+ 
+.confirm-booking-btn {
+    width: 100%;
+    padding: 20px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+ 
+.confirm-booking-btn:hover:not(:disabled) {
+    background: #1e293b;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+ 
+.confirm-booking-btn:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+ 
+/* Empty State Styling */
+.empty-slots-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 20px;
+    border: 2px dashed #e2e8f0;
+}
+ 
+.empty-slots-msg p {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 15px 0 5px;
+}
+ 
+.empty-slots-msg span {
+    font-size: 0.9rem;
+}
+.slot-info-column {
+    display: flex;
+    flex-direction: column; /* Stack time over date */
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.s-time {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.s-date-below {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+/* Update the existing .slot-item and add these states */
+.slot-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 12px;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #e2e8f0;
+    text-align: left; /* Align text to the left for the column layout */
+}
+
+/* FIX: Ensure unselected slots have dark text visibility */
+.slot-item.unselected {
+    background: #ffffff;
+    color: #1e293b; /* Dark text for white background */
+}
+
+.slot-item.unselected:hover {
+    border-color: #3b82f6;
+    background: #f0f7ff;
+}
+
+/* FIX: Active blue state with white text */
+.slot-item.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white; /* White text for blue background */
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.slot-info-column {
+    display: flex;
+    flex-direction: column; /* Stacks Time over Date */
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.s-time {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.s-date-below {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.check-icon {
+    color: white;
+}
+
+.warning-banner {
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 40px;
+    font-size: 14px;
+    font-weight: 600;
+}

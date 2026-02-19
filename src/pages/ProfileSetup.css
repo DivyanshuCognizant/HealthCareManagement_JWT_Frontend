@@ -1,0 +1,172 @@
+/* src/pages/ProfileSetup.css */
+.profile-setup-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden; /* Necessary for the background zoom */
+}
+
+/* THE ANIMATED BACKGROUND LAYER */
+.profile-setup-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark tint + Your Image */
+    background: linear-gradient(rgba(2, 6, 23, 0.75), rgba(2, 6, 23, 0.75)), 
+                url('../assests/bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    /* ANIMATION: Slow zoom and pan */
+    animation: backgroundMove 30s infinite alternate ease-in-out;
+}
+
+.profile-setup-card {
+    width: 100%;
+    max-width: 850px; 
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 3rem;
+    border-radius: 30px;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(59, 130, 246, 0.2);
+    text-align: center;
+    
+    /* CARD ANIMATION: Fades in and slides up on load */
+    animation: cardAppear 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* KEYFRAMES */
+
+/* Slow movement for background image */
+@keyframes backgroundMove {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1) translate(-10px, -10px); }
+}
+
+/* Smooth entry for the form card */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.profile-setup-card {
+    /* WIDER FRAME */
+    width: 100%;
+    max-width: 850px;
+    /* Deep Navy with 80% transparency */
+    
+    /* GLASSMORPHISM STYLE */
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    
+    padding: 3rem;
+    border-radius: 30px;
+    
+    /* BORDER & NEON SHADOW */
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 
+                0 0 20px rgba(59, 130, 246, 0.2); /* Soft blue glow */
+    
+    text-align: center;
+}
+
+.profile-header h2 {
+    font-size: 2.2rem;
+    color: #0f172a;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+/* GRID LAYOUT FOR FORM */
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 20px;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+/* Full-width elements like the Header and Bio */
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #00050c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* STYLISH FIELDS */
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #404851;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.submit-profile-btn {
+    grid-column: span 2;
+    margin-top: 20px;
+    padding: 1.2rem;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submit-profile-btn:hover {
+    background: #1e293b;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .full-width, .submit-profile-btn {
+        grid-column: span 1;
+    }
+}

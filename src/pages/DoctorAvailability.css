@@ -1,0 +1,154 @@
+/* Perfect Centering for the Page */
+.availability-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assests/background.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.availability-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px; /* Narrower for a cleaner centered look */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+}
+
+/* Back Button */
+.back-btn-simple {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.back-btn-simple:hover {
+    background: #e2e8f0;
+    transform: translateX(-3px);
+}
+
+.date-section {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.date-input-field {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #edf2f7;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+/* Time Slot Row Styling */
+.slot-group-box {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.time-grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.time-input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* Message Banners */
+.message-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.message-banner.success { background: #f0fff4; color: #2f855a; border: 1px solid #c6f6d5; }
+.message-banner.error { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+
+/* Buttons */
+.action-buttons-group {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-add, .btn-save-all {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add {
+    background: #edf2f7;
+    color: #2d3748;
+}
+
+.btn-save-all {
+    background: linear-gradient(135deg, #3182ce, #2c5282);
+    color: white;
+    box-shadow: 0 10px 15px rgba(49, 130, 206, 0.3);
+}
+
+.btn-remove-text {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: #e53e3e;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-save-all:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}

@@ -1,0 +1,147 @@
+.delete-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.delete-modal {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.delete-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #fee;
+    background: #fef2f2;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-content h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #991b1b;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 4px;
+}
+
+.close-btn:hover {
+    color: #1f2937;
+}
+
+.delete-body {
+    padding: 24px;
+}
+
+.warning-text {
+    color: #374151;
+    margin-bottom: 16px;
+    font-size: 15px;
+}
+
+.user-info {
+    background: #f9fafb;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid #dc2626;
+    margin-bottom: 20px;
+}
+
+.user-info p {
+    margin: 6px 0;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.confirm-instruction {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.confirm-instruction strong {
+    color: #dc2626;
+    font-family: monospace;
+    background: #fee;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.confirm-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.confirm-input:focus {
+    outline: none;
+    border-color: #dc2626;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-cancel, .btn-delete {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-cancel {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.btn-cancel:hover {
+    background: #e5e7eb;
+}
+
+.btn-delete {
+    background: #dc2626;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-delete:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.btn-delete:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.6;
+}

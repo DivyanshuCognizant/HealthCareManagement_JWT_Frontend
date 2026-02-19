@@ -1,0 +1,84 @@
+.myslots-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../assests/background.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.myslots-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 1000px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Added: Back Button Styling --- */
+.back-btn {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    color: #4a5568;
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+    width: fit-content;
+}
+
+.back-btn:hover {
+    background: #edf2f7;
+    color: #2d3748;
+    transform: translateX(-4px); /* Visual cue for going back */
+}
+/* ---------------------------------- */
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.slot-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.2s;
+    position: relative;
+    border-top: 5px solid #3182ce;
+}
+
+.slot-item.is-booked { border-top-color: #48bb78; background: #f0fff4; }
+
+.slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.slot-date { font-weight: 800; color: #1a202c; }
+
+.status-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-pill.open { background: #ebf8ff; color: #2b6cb0; }
+.status-pill.booked { background: #c6f6d5; color: #276749; }
+
+.time-info { font-size: 1.1rem; color: #4a5568; margin: 10px 0; }
+
+.locked-text { color: #718096; font-style: italic; font-size: 0.85rem; }

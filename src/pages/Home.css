@@ -1,0 +1,603 @@
+/* --- Global Variables & Reset --- */
+:root {
+    --primary-blue: #007bff;
+    --success-green: #2ecc71;
+    --warning-amber: #f39c12;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --bg-light: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.home-container {
+    min-height: 100vh;
+    background-color: var(--bg-light);
+    font-family: 'Inter', sans-serif;
+    color: var(--warning-amber);
+}
+
+/* --- Enhanced Navbar with Color --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6%;
+    /* Soft gradient background */
+    background: linear-gradient(135deg, #f8fafc 0%, #010614 100%);
+    border-bottom: 2px solid #cbd5e1;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+}
+
+.nav-logo span { color: var(--primary-blue); }
+
+.nav-doctor-search {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+    margin: 0 40px;
+}
+
+.search-icon-left {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.doctor-search-input {
+    width: 100%;
+    padding: 12px 20px 12px 48px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #ffffff; /* Brighter for contrast against the new nav color */
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.doctor-search-input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+}
+
+/* --- Unified Auth Buttons --- */
+.nav-btn {
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+}
+
+/* Login and Register now share the same look */
+.login-link, .register-link {
+    background: var(--primary-blue);
+    color: white !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 123, 255, 0.2);
+    margin-left: 10px;
+}
+
+.login-link:hover, .register-link:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 123, 255, 0.3);
+}
+
+.logout-btn {
+    background: #fee2e2;
+    color: #ef4444;
+    margin-left: 10px;
+}
+
+/* --- Hero & Typography --- */
+.main-hero {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--primary-blue), #6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -1.5px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 80px;
+}
+
+/* --- Colorful How It Works --- */
+.how-it-works { margin-bottom: 100px; }
+.section-heading { font-size: 2rem; margin-bottom: 48px; }
+
+.steps-container { display: flex; gap: 30px; }
+.step { flex: 1; text-align: center; }
+
+.step-num {
+    display: block;
+    font-size: 4.5rem;
+    font-weight: 900;
+    margin-bottom: -35px;
+    opacity: 0.15;
+}
+
+.color-1 { color: var(--primary-blue); }
+.color-2 { color: var(--success-green); }
+.color-3 { color: var(--warning-amber); }
+
+/* --- Colorful Feature Cards --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 80px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 24px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.blue-tint:hover { background: #f0f7ff; border-color: var(--primary-blue); }
+.green-tint:hover { background: #f0fff4; border-color: var(--success-green); }
+.amber-tint:hover { background: #fffaf0; border-color: var(--warning-amber); }
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 2rem;
+    margin: 0 auto 20px;
+}
+
+.icon-blue { background: #e0e7ff; }
+.icon-green { background: #dcfce7; }
+.icon-amber { background: #fef3c7; }
+
+/* --- Colorful Info Section --- */
+.info-section {
+    background: #ffffff;
+    padding: 80px 40px;
+    border-radius: 24px;
+    border-left: 8px solid var(--primary-blue);
+    border-top: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 80px;
+}
+
+.info-text-block h3 { font-size: 2rem; margin-bottom: 24px; }
+.info-text-block p { color: #475569; font-size: 1.15rem; max-width: 850px; margin: 0 auto; }
+
+/* --- Trust Strip --- */
+.trust-strip-container { margin-bottom: 60px; }
+.trust-strip {
+    display: inline-flex;
+    background: linear-gradient(135deg, var(--primary-blue), #0056b3);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 900px) {
+    .features-grid, .steps-container { grid-template-columns: 1fr; flex-direction: column; }
+    .hero-title { font-size: 2.5rem; }
+    .nav-doctor-search { margin: 0 10px; }
+}
+/* --- SIDEBAR & MENU STYLES --- */
+
+/* 1. Menu Trigger Button (Top Left) */
+.nav-left-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-trigger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.menu-trigger-btn:hover {
+    background-color: #f1f5f9;
+}
+
+/* 2. The Blur Overlay (Background) */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.2); /* Dark tint */
+    backdrop-filter: blur(4px); /* This creates the blur effect */
+    z-index: 1001; /* Behind sidebar, above content */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 3. The Sidebar Drawer (1/4 Screen) */
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    left: -30%; /* Hidden by default */
+    width: 25%; /* 1/4 of the screen */
+    min-width: 280px; /* Won't get too small on mobile */
+    height: 100vh;
+    background: #281e3b;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.1);
+    z-index: 1002; /* Topmost layer */
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-menu.open {
+    left: 0; /* Slide in */
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #f0f7ff;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    transition: color 0.2s;
+}
+
+.close-btn:hover { color: #ef4444; }
+
+/* User Info Card inside Menu */
+.sidebar-content {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    color:#ffffff;
+}
+
+.user-info-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-blue), #6366f1);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.user-name { font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+.user-role { font-size: 0.85rem; color: #ffffff; font-weight: 500; }
+
+/* Menu Items */
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #fffaf0;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #f1f5f9;
+    color: var(--primary-blue);
+    transform: translateX(5px);
+}
+
+/* Logout at Bottom */
+
+.sidebar-logout {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fef2f2;
+    color: #ef4444;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sidebar-logout:hover {
+    background: #fee2e2;
+}
+/* --- Deep Dark Blue Stacked Footer --- */
+/* --- Full Width Dark Footer --- */
+.home-footer {
+    width: 100vw;           /* Force cover full viewport width */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;    /* These 4 lines ensure it breaks out of any parent padding */
+    
+    background-color: #0a1120; /* Deep dark blue from your image */
+    padding: 60px 0 30px;
+    margin-top: 80px;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-inner {
+    width: 100%;
+    max-width: 1200px;      /* Keeps content centered and readable */
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+.footer-logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.footer-logo span {
+    color: #007bff; /* Your primary blue */
+}
+
+.footer-tagline {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #3b82f6;
+    font-weight: 700;
+}
+
+.footer-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.footer-legal-row {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-legal-row a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.footer-divider {
+    width: 80%;
+    height: 1px;
+    background: rgba(148, 163, 184, 0.2);
+    margin-top: 10px;
+}
+
+.footer-copyright {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.user-profile-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-auth-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.doctors-section {
+    margin-bottom: 80px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    color: #1f2937;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.filter-select {
+    padding: 10px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.doctor-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-avatar {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.doctor-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    color: #1f2937;
+}
+
+.specialization {
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 4px 0;
+}
+
+.experience {
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin: 4px 0 16px 0;
+}
+
+.view-btn {
+    width: 100%;
+    padding: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.view-btn:hover {
+    background: #2563eb;
+}
+
+.view-btn.disabled-btn {
+    background: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.view-btn.disabled-btn:hover {
+    background: #9ca3af;
+    transform: none;
+}
